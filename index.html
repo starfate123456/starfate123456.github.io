@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfate · 个人作品与开发日志</title>
+<meta name="description" content="Starfate 的个人作品集。试试 ClassIsland 自动座位表，看看课堂里的小问题怎么变成好用的小工具。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1L13 7H19L14 12L16 19L10 15L4 19L6 12L1 7H7Z' fill='%23ffce52' stroke='%23153052'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px;--ink:#152d50;--quiet:#526982;--bg:#fcfdff;--panel:white;--line:#dbe5ef;--tint:#eaf3ff;--blue:#2062ca;--sky:#acdfff;--edge:#142e50;--head:#152d50;--cloud:#fff}
+html.dark{color-scheme:dark;--ink:#eff5ff;--quiet:#afc4de;--bg:#101b32;--panel:#182943;--line:#344762;--tint:#243f63;--blue:#99caff;--sky:#20305d;--head:#f2f6ff;--cloud:#132043}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{background:none;border:none;padding:0}a{text-decoration:none}a:hover,button:hover{color:var(--blue)}:focus-visible{outline:3px solid #fa9326;outline-offset:4px}
+.wrap{width:min(84%,1100px);margin:auto}.banner{isolation:isolate;position:relative;background:var(--sky);color:var(--head);height:clamp(530px,43vw,700px);overflow:hidden;border-bottom:3px solid var(--edge)}
+#world{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+nav,.logo,.links,.cta,.btn,.row,h2,footer .wrap,.actions,.controls,.boardTitle,.week,.theme,summary,.link{display:flex;align-items:center}
+nav,footer .wrap,.boardTitle,summary{justify-content:space-between}
+nav{height:86px;font-weight:600}.logo{gap:10px;font-size:22px;letter-spacing:-1px;font-weight:800}.star{width:33px;height:33px;image-rendering:pixelated}
+.links{gap:clamp(19px,3vw,46px);font-size:15px}.theme{justify-content:center;border-radius:100%;width:38px;height:38px;background:#ffffff54;border:1px solid #ffffff72}.theme:hover{background:#ffffff87;color:#142e50}
+svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sun,.dark .moon{display:none}.dark .sun{display:block}
+.intro{position:absolute;top:45%;transform:translateY(-50%);width:min(84%,1100px)}
+.hello{font-size:clamp(19px,1.7vw,25px);font-weight:700;letter-spacing:.09em}
+h1{width:min(43vw,565px);line-height:1;margin:12px 0 20px}#word{display:block;width:100%;image-rendering:pixelated}
+.tag{font-size:clamp(16px,1.35vw,21px);font-weight:500;letter-spacing:.045em}.cta{gap:16px;margin-top:30px}
+.btn{gap:10px;justify-content:center;font-size:15px;line-height:1.35;background:#fff;color:#142e50;border:2px solid var(--edge);border-radius:10px;padding:12px 21px;box-shadow:0 4px var(--edge);font-weight:650;transition:.18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px var(--edge);color:#163c7a}.btn:active{transform:translateY(3px);box-shadow:0 1px var(--edge)}.primary{background:#ffda65}.primary:hover{background:#ffe791;color:#152d50}.btn svg{width:18px;height:18px}
+section{padding-top:64px}h2{font-size:clamp(25px,2.1vw,32px);gap:14px;letter-spacing:.03em;margin-bottom:26px}h2 canvas{width:34px;image-rendering:pixelated}
+.project{display:grid;grid-template-columns:46% 54%;overflow:hidden;border:1px solid var(--line);border-radius:23px;background:var(--panel);box-shadow:0 10px 36px #21467209}
+.copy{padding:clamp(28px,3.5vw,54px);align-self:center}.row{gap:12px;font:600 14px/1.7 Consolas,monospace;color:var(--blue)}.badge{letter-spacing:.04em;border-radius:6px;padding:2px 9px;background:var(--tint);font-size:13px}h3{font-size:clamp(26px,2.4vw,36px);line-height:1.4;margin:13px 0}
+.copy p,.about p,details p{color:var(--quiet);line-height:1.95}.actions{gap:24px;margin-top:26px;flex-wrap:wrap}.link{font-weight:600;gap:6px;font-size:15px}.link svg{width:16px}.copy .btn{background:#265fd1;color:white;border-color:#173666;box-shadow:0 3px #173666;padding:11px 16px}
+.demo{background:linear-gradient(130deg,#97d0ff44,#a1e8f66b),radial-gradient(#4287b638 1px,transparent 1px) 0 0/15px 15px,var(--tint);display:grid;place-items:center;padding:36px 8%;min-width:0}
+.board{width:100%;border-radius:16px;background:var(--panel);padding:20px 22px 16px;box-shadow:0 12px 30px #194a8720,0 2px 5px #194a8711;border:1px solid #ffffff54}
+.boardTitle{font-size:14px;font-weight:700}.week{gap:6px}.week button{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:var(--tint)}.week svg{width:16px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4%;margin:8px 0 17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.seat{background:var(--tint);border-radius:5px;text-align:center;font:bold 13px/2.25 Consolas,monospace;transition:background .15s;color:var(--blue)}.seat.hit{color:#172c50;background:#ffd762;box-shadow:0 0 0 2px #f5ad27}
+.desk{margin:10px auto 12px;color:var(--quiet);background:var(--bg);border:1px solid var(--line);border-radius:5px;width:26%;font-size:11px;text-align:center;letter-spacing:.3em;text-indent:.3em}
+.controls{justify-content:center;gap:10px}.controls button{background:var(--tint);color:var(--blue);border-radius:8px;font-size:13px;font-weight:600;padding:6px 16px}.controls button:hover,.week button:hover{background:#2461c6;color:white}
+#msg{margin-top:10px;font-size:12px;color:var(--quiet);text-align:center}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;font-size:18px;gap:16px;font-weight:650;padding:23px 0}summary::-webkit-details-marker{display:none}summary span{font:600 14px/1.6 Consolas,monospace;color:var(--blue);min-width:88px}
+summary:after{content:'+';margin-left:auto;font:24px monospace;color:var(--quiet)}details[open] summary:after{content:'−'}details p{max-width:850px;padding:0 0 26px 104px}summary:hover{color:var(--blue)}
+.about{padding-bottom:65px}.about p{max-width:760px}.about a{color:var(--blue);margin-top:18px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--quiet);font-size:14px}
+@media(max-width:900px){.wrap,.intro{width:88%}.project{grid-template-columns:1fr 1.1fr}.copy{padding:26px}.demo{padding:20px 5%}.board{padding:14px}.actions{gap:15px}.intro{top:43%}h1{width:49vw}}
+@media(max-width:760px){.project{grid-template-columns:1fr}.demo{padding:26px 6%}.copy{padding:29px}.board{max-width:460px}.banner{height:600px}.intro{top:114px;transform:none}h1{width:min(74vw,390px);margin:10px 0 14px}.tag{font-size:15px;letter-spacing:0}.cta{margin-top:22px;gap:12px}.btn{font-size:14px;padding:10px 16px}.links{gap:17px;font-size:14px}.logo{font-size:19px;gap:6px}.star{width:26px;height:26px}nav{height:70px}.theme{width:32px;height:32px}section{padding-top:40px}h2{margin-bottom:18px}summary{font-size:16px;gap:10px}summary span{font-size:12px;min-width:58px}details p{padding-left:0}body{font-size:15px}.about{padding-bottom:40px}}
+@media(max-width:410px){.links{gap:12px}.copy{padding:22px}.demo{padding:18px 4%}.board{padding:13px 10px}.logo{font-size:17px}.seat{font-size:12px}.tag{font-size:14px}.week{gap:3px}.btn{padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body id="top">
+<header class="banner">
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav aria-label="主导航"><a class="logo" href="#top"><canvas class="star" aria-hidden="true"></canvas>Starfate</a>
+<div class="links"><a href="#work">作品</a><a href="#log">日志</a><a href="#about">关于</a><button class="theme" aria-label="切换夜景"><svg viewBox="0 0 24 24" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div></nav>
+<div class="intro"><p class="hello">你好，我是</p><h1 aria-label="Starfate"><canvas id="word">Starfate</canvas></h1>
+<p class="tag">我做课堂小工具，也喜欢折腾交互动效。</p>
+<div class="cta"><a class="btn primary" href="#work">查看作品 <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<a class="btn" href="https://github.com/starfate123456" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.13c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.77.12 3.06a4.5 4.5 0 0 1 1.18 3.1c0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.13c0 .31.21.68.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a></div></div></div>
+</header>
+<main class="wrap">
+<section id="work"><h2><canvas id="folder" aria-hidden="true"></canvas>精选作品</h2>
+<article class="project"><div class="copy">
+<div class="row">ClassIsland 插件 <span class="badge">v1.0.2</span></div>
+<h3>自动座位表</h3><p>全屏讲课时，点一下就能查看全班座位，收起后隐藏姓名。提前排好几周的座次，保留固定座位，让其他同学轮流换同桌。</p>
+<div class="actions"><a class="btn" href="https://github.com/starfate123456/ClassIsland.AutoSeatingChart.beta/releases/download/v1.0.2/AutoSeatingChart-1.0.2-Portable.zip"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 ZIP</a><a class="link" href="https://github.com/starfate123456/ClassIsland.AutoSeatingChart.beta#下载与安装" target="_blank" rel="noopener">安装说明 ↗</a></div>
+</div><div class="demo"><div class="board">
+<div class="boardTitle">座位演示<div class="week"><button aria-label="上一周" id="prev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span id="week"></span><button aria-label="下一周" id="next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+<div class="desk">讲台</div><div id="grid"></div><div class="controls"><button id="pick">随机点名</button><button id="shuffle">轮换到下周</button></div><p role="status" id="msg"></p>
+</div></div></article></section>
+<section id="log"><h2><canvas id="book" aria-hidden="true"></canvas>开发日志</h2>
+<details><summary><span>v1.0.2</span>点到名字，怎么一眼找到人？</summary><p>点名器抽到一两名同学时，座位表会短暂展开，对应的位置亮起约一秒。如果老师已经手动打开了座位表，就让它留在原处。遇到重名、无法唯一匹配的情况，宁可跳过这次高亮，也别指错座位。</p></details>
+<details><summary><span>M6</span>让座位表从课表里展开</summary><p>最初的面板从屏幕上方出现，看起来像新窗口盖住了课表。后来我让课表的几个圆角区域先合拢，再向两边和下方展开。收起时，老师熟悉的悬浮按钮还在原来的位置。遇到旧设备显示不流畅，还能关掉亚克力效果。</p></details>
+<details><summary><span>M5</span>换了座位，怎么还是同一个同桌？</summary><p>单看一周的座位表，很难发现谁总坐在后排、谁又碰上了上周的同桌。于是我把几周的座次放在一起，统计每个人坐过的位置、不同同桌的人数和单坐次数。老师可以先看统计，再单独调整某一周，确认后才按日期切换。</p></details>
+</section>
+<section id="about" class="about"><h2><canvas id="heart" aria-hidden="true"></canvas>关于我</h2><p>我是 Starfate。做自动座位表的起点，是想让老师在全屏放课件时也能看一眼座次。我喜欢打磨这样的小细节，从按钮该放在哪儿，到一段展开动画需要多长时间。</p><a class="link" href="https://github.com/starfate123456/ClassIsland.AutoSeatingChart.beta/issues" target="_blank" rel="noopener">给座位表提建议 ↗</a></section>
+</main><footer><div class="wrap">© 2026 Starfate <a href="#top">回到顶部 ↑</a></div></footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), motion=matchMedia('(prefers-reduced-motion: reduce)');
+let night=false;
+try{night=localStorage.getItem('starfate-theme')==='night'}catch{}
+function sprite(c,rows,inks){
+ c.width=Math.max(...rows.map(r=>r.length));c.height=rows.length;
+ const g=c.getContext('2d');rows.forEach((r,y)=>[...r].forEach((k,x)=>{if(inks[k]){g.fillStyle=inks[k];g.fillRect(x,y,1,1)}}))
+}
+const pal={x:'#152d50',y:'#ffda59',o:'#ff9d3a',w:'#fffde6',b:'#5798fa',l:'#a8d9ff',r:'#ff7280',p:'#dd4766'};
+sprite($('.star'),['......x......','.....xyx.....','.....xyx.....','....xyyyx....','xxxxxyyyxxxxx','xyywyyyyyyyyx','.xyyyyyyyyyx.','..xyyyyyyyx..','...xyyyyox...','..xyyyyooyx..','..xyyxxxoyx..','.xyxx...xxox.','.xx.......xx.'],pal);
+sprite($('#folder'),['..............','.xxxxxx.......','xyyyyyyxxxxxx.','xywwyyyyyyyyyx','xyxxxxxxxxxxxx','xyyyyyyyyyyyyx','xyyyyyyyyyyyyx','xyyyyyyyyyyyyx','xyyyyyyyyyyyyx','xoooooooooooox','.xxxxxxxxxxxx.','..............'],pal);
+sprite($('#book'),['..xxxxxxxxxx.','.xbbbbbbbbbbx','.xblxwwwwwxbx','.xblxbbbbbbbx','.xblxbbbbbbbx','.xblxbbbbbbbx','.xblxbbbbbbbx','.xblxbbbbbbbx','.xxxxxxxxxxxx','.xwwwwwwwwwx.','..xxxxxxxxxxx'],pal);
+sprite($('#heart'),['..xxx...xxx..','.xrrrx.xrrrx.','xrwwrrxrrrrrx','xrwrrrrrrrrrx','xrrrrrrrrrrpx','.xrrrrrrrrpx.','..xrrrrrrpx..','...xrrrrpx...','....xrrpx....','.....xpx.....','......x......'],pal);
+function titleArt(){
+const glyphs={S:[62,127,99,96,62,31,3,99,127,62],t:[0,12,12,31,31,12,12,12,15,7],a:[0,0,0,30,31,3,31,51,63,27],r:[0,0,0,55,63,56,48,48,48,48],f:[7,15,12,31,31,12,12,12,12,12],e:[0,0,0,30,63,51,63,48,63,30]};
+const rows=Array.from({length:10},(_,i)=>[...'Starfate'].map(k=>glyphs[k][i].toString(2).padStart(k==='S'?7:'tf'.includes(k)?5:6,'0')).join('0'));
+const cv=$('#word');cv.width=rows[0].length*3;cv.height=33;const g=cv.getContext('2d');
+for(const d of [2,0]){g.fillStyle=d?(night?'#4878b4':'#fff'):(night?'#fff9de':'#152d50');rows.forEach((r,y)=>[...r].forEach((k,x)=>{if(+k)g.fillRect(x*3,y*3+d,3,3)}))}
+}
+
+const cv=$('#world'), ctx=cv.getContext('2d'), back=document.createElement('canvas');
+let frame, W,H,catX,catY;
+function draw(){
+ const box=cv.getBoundingClientRect(), mobile=box.width<=760;
+ H=mobile?255:210; W=Math.round(H*box.width/box.height);
+ cv.width=back.width=W;cv.height=back.height=H;
+ let seed=187;const random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+ const g=back.getContext('2d'),tone=(a,b)=>night?b:a;
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+ function disk(x,y,r,c,aspect=1){for(let i=-r;i<=r;i++){const d=Math.round(Math.sqrt(r*r-i*i)*aspect);rect(x-d,y+i,d*2+1,1,c)}}
+ function line(x,y,X,Y,c,t=1){let n=Math.ceil(Math.max(Math.abs(X-x),Math.abs(Y-y)));for(let i=0;i<=n;i++)rect(x+(X-x)*i/n,y+(Y-y)*i/n,t,t,c)}
+ function grad(y,h,colors){const a=g.createLinearGradient(0,y,0,y+h);colors.forEach((c,i)=>a.addColorStop(i/(colors.length-1),c));rect(0,y,W,h,a)}
+ const sea=H-43;
+ grad(0,sea,night?['#14244b','#334c88','#806dac','#f5a196']:['#81cafa','#ade3ff','#d2f2ff','#fff9df']);
+ if(night){for(let i=0;i<W*.27;i++)rect(random()*W,random()*(sea-28),1,1,random()<.5?'#fff7bc':'#99beff');
+ const mx=W*(mobile?.81:.63),my=mobile?45:41; disk(mx,my,11,'#fff4bf');disk(mx-4,my-4,10,'#2d4580')}
+ function cloud(x,y,r){
+ const lit=tone('#fffef6','#877ca8'),mid=tone('#e6f6ff','#686c9d'),low=tone('#c4eaff','#505d92');
+ for(let j=0;j<23;j++){
+ const u=random()*2-1,sz=Math.max(2,Math.round(r*(.23+random()*.35)*(1-.49*Math.abs(u))));
+ const a=x+u*r*1.34,b=y-Math.round((1-Math.abs(u))*r*.61)-random()*r*.15;
+ disk(a,b,sz,lit,1.17);disk(a+2,b+sz*.42,Math.floor(sz*.89),mid,1.25)
+ }
+ for(let j=0;j<17;j++){const a=x+(random()-.5)*r*2.6,sz=Math.ceil(random()*r*.22);disk(a,y-sz*.6,sz,low,1.68)}
+ rect(x-1.3*r,y,r*2.75,3,low);
+ for(let j=0;j<12;j++)rect(x+(random()-.5)*3.8*r,y+random()*5,random()*r*.8+1,1,random()<.5?lit:low)
+ }
+ cloud(W*.98,sea-30,Math.min(78,W*.2));cloud(W*.82,sea-27,Math.min(52,W*.16));cloud(W*.68,sea-18,32);cloud(W*.52,sea-10,18);
+ cloud(0,sea-17,mobile?18:31);cloud(W*.17,sea-3,13);
+ for(let i=0;i<36;i++){const x=random()*W,y=sea*(.35+random()*.64);if(y<sea-36&&x<W*.56)continue;rect(x,y,random()*13+1,1,tone('#ffffffa8','#e1caed44'))}
+ for(let layer=0;layer<2;layer++){
+ for(let x=0;x<W;x++){
+ const y=sea-3-(.55+.45*Math.sin(x*.054+layer*2))*(layer?9:16)-Math.sin(x*.13+layer)*1.7-random()*1.5;
+ rect(x,y,1,sea-y+1,layer?tone('#6ab3cd','#414c78'):tone('#94cfe4','#5a6294'))
+ }}
+ for(let i=0;i<W/5;i++){
+ const x=random()*W,y=sea-random()*(7+Math.cos(x*.07)*5),w=2+random()*5;
+ rect(x,y,w,18,tone('#84bcd8','#2c4166'));rect(x,y,w,1,tone('#f5ffff','#6c72a6'));rect(x,y,2,15,tone('#c9e9ee','#445d87'));
+ if(random()<.48)rect(x+1,y+2,1,1,tone('#629bbd','#ffe88e'))
+ }
+ grad(sea,H-sea,night?['#675e9c','#314679','#172d55']:['#72cdea','#49b5e2','#3084cc']);
+ rect(0,sea,W,1,tone('#e1faf9','#d99ea9'));
+ for(let j=0;j<W*.9;j++){const x=random()*W,y=sea+random()*44;rect(x,y,random()*8+.2,1,random()<.51?tone('#aeecff','#8c84ae'):tone('#4daedb','#423f70'))}
+ for(let j=0;j<54;j++){const x=W*.47+(random()-.5)*32,y=sea+random()*27;rect(x,y,random()*6,1,tone('#fffee4','#ffc7a8'))}
+ function boat(x,y,s){line(x-s,y,x+s,y,'#315682');rect(x-s+1,y+1,2*s-2,1,'#315682');rect(x,y-2*s,1,2*s,'#355f8b');for(let j=0;j<2*s-2;j++)rect(x-1-j*.38,y-2*s+j+1,1+j*.38,1,tone('#fffef6','#ffd9be'));rect(x+1,y-2*s,3,1,'#ff8765')}
+ boat(W*.37,sea+11,5);boat(W*.13,sea+5,3);
+ const edge=tone('#183763','#101b38'), high=tone('#527cb2','#34416c');
+ const roof=H-23;
+ // A stepped terracotta roof in the foreground.
+ for(let j=0;j<4;j++){
+ const y=roof+8*j,x0=Math.floor(W*(mobile?.42:.568))-j*14;
+ rect(x0,y,W,10,edge);
+ for(let x=x0+1;x<W;x+=13){
+ rect(x,y+1,12,6,tone('#c85544','#633953'));rect(x,y+1,10,4,tone('#ed7954','#a64e59'));rect(x,y+1,8,2,tone('#ffad69','#d78673'));rect(x,y+1,5,1,tone('#ffe095','#f1ae82'));rect(x+10,y+5,3,2,tone('#872f39','#472641'))
+ }}
+ // Utility wires stretch out over the water.
+ const pole=Math.round(W*(mobile?.966:.942)),py=mobile?125:50;
+ const smallX=Math.round(W*(mobile?.45:.577)),smallY=mobile?181:114;
+ const distant=tone('#386289','#233056');
+ rect(smallX,smallY-4,2,roof-smallY+4,distant);
+ for(const offset of [0,10]){
+ rect(smallX-7,smallY+offset,16,1,distant);
+ for(const dx of [-5,5])rect(smallX+dx,smallY+offset-2,1,3,distant);
+ line(smallX-5,smallY+offset,smallX,smallY+offset+5,distant);
+ line(smallX+6,smallY+offset,smallX,smallY+offset+5,distant);
+ }
+ for(const [offset,end] of [[1,-2],[5,0],[17,10]]){
+ const len=pole-smallX;
+ for(let i=0;i<=len;i++){let t=i/len;rect(pole-i,py+offset+(smallY+end-py-offset)*t+12*Math.sin(t*Math.PI),1,1,distant)}
+ line(pole,py+offset,W,py+offset-10,edge)
+ }
+ rect(pole-2,py-7,5,roof-py+7,edge);rect(pole-2,py-5,1,roof-py+5,high);
+ for(const dy of [2,16]){
+ rect(pole-12,py+dy,24,2,edge);
+ for(const dx of [-10,-6,6,10]){rect(pole+dx,py+dy-5,1,6,edge);rect(pole+dx-1,py+dy-4,3,2,edge);rect(pole+dx-1,py+dy-4,2,1,high)}
+ line(pole-9,py+dy+2,pole,py+dy+9,edge);line(pole+9,py+dy+2,pole,py+dy+9,edge)
+ }
+ rect(pole-6,py+26,6,14,edge);rect(pole-5,py+27,4,10,high);rect(pole-6,py+29,6,2,edge);
+ for(const [x,y] of [[.64,76],[.60,83],[.685,68],[.59,96]]){const bx=W*x,by=y+(mobile?81:-7);line(bx-3,by,bx,by+2,edge);line(bx,by+2,bx+3,by,edge)}
+ // Flowers and leaves along both edges.
+ function bush(x,y,r){
+ const leaf=night?['#142443','#183754','#265065','#3d737e','#719897']:['#164b60','#197469','#26a077','#61c969','#b8e663'];
+ for(let j=0;j<58;j++){const dx=(random()-.5)*r*2,dy=(random()-.55)*r*.87+Math.abs(dx)*.32;
+ let k=Math.min(3,Math.max(0,Math.floor(-dy/r*3+random()*2)));disk(x+dx,y+dy,Math.ceil(random()*r*.22),leaf[k],1.17)}
+ for(let j=0;j<r*3;j++){const dx=(random()-.5)*r*2,dy=(random()-.5)*r*.85+Math.abs(dx)*.32;
+ rect(x+dx,y+dy,2,1,leaf[Math.floor(random()*5)]);if(random()<.13){rect(x+dx,y+dy,3,1,'#fff9cd');rect(x+dx+1,y+dy-1,1,3,'#fff9cd');rect(x+dx+1,y+dy,1,1,'#ffb53d')}}
+ }
+ bush(0,H-23,32);bush(W*.1,H-8,22);bush(W*.19,H+1,13);bush(W,H-37,26);bush(W-22,H-19,15);
+ catX=Math.round(W*(mobile?.685:.757));catY=roof-1;
+ disk(catX+6,catY+2,3,tone('#8f3a44','#4a2a49'),6);
+ frameDraw(0)
+}
+function frameDraw(time){
+ const g=ctx;g.drawImage(back,0,0);
+ function pix(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+ const x=catX,y=catY,C=night?'#111a37':'#1a3559',F=night?'#e9e5f7':'#fffdf1',S=night?'#9ba3d2':'#c2d7ee',A=night?'#ca7654':'#f29954',B=night?'#9b504c':'#cb6240';
+ // The cat and its gently swaying tail.
+ for(let k=0;k<2;k++)for(let i=0;i<=26;i++){
+ const h=Math.cos(i*.15+time*.0018)*i*.13;
+ pix(x+(W>290?9:3)+i*(W>290?1:.65)+k,y-5+Math.max(0,i-11)*.39+h+k,6-2*k,6-2*k,k?(i>20?F:i%7<3?B:A):C)
+ }
+ const fur={x:C,w:F,s:S,a:A,b:B,p:'#fa9d8c',r:'#e84843',h:'#ff7761',d:'#a02f42'};
+ const body=[
+ '....xx...........xx....',
+ '....xax.........xax....',
+ '....xaaxxxxxxxxaaax....',
+ '....xapawwwwwwapaax....',
+ '....xaawwwwwwwwaaax....',
+ '...xaawwwwwwwwaaaasx...',
+ '...xawwwwwwwwwwaaasx...',
+ '..xwwwwwwwwwwwwwasssx..',
+ '..xwwwwwwwwwwwwwwsssx..',
+ '..xwwwwwwwwwwwwwwsssx..',
+ '..xwwwwwwwwwwwwwssssx..',
+ '...xwwwwwwwwwwsssssx...',
+ '....xxwwwwwwssssaxx....',
+ '.....xhhhhrrrrrrdx.....',
+ '.....xrrrrrrrrdddx.....',
+ '.....xxxxxxxxxxxxxx....',
+ '.....xwwwwwwwaaassx....',
+ '....xwwwwwwwaaaaassx...',
+ '....xwwwwwwwaaaabssx...',
+ '....xwwwwwwwwaaabssx...',
+ '...xwwwwwwwwwwbbsssx...',
+ '...xwwwwwwwwwwwwsssx...',
+ '...xwwwwwwwwwwwwsssx...',
+ '...xswwwwwwwwwwssasx...',
+ '...xsswwwwwwwwssaaax...',
+ '...xsswwwwwwwssaaabx...',
+ '....xssssssssssbbbx....',
+ '....xxxxxxxxxxxxxx.....'];
+ const z=W>290?2:1,ox=x-11*z,oy=y-body.length*z+1;
+ body.forEach((row,j)=>[...row].forEach((k,i)=>{if(fur[k])pix(ox+i*z,oy+j*z,z,z,fur[k])}));
+ for(let i=0;i<14*z;i++){const f=i/(14*z),p=oy+14*z+f*z*(2+Math.sin(time*.002+f*4)*1.7);
+ pix(x+6*z+i,p,1,3*z,C);pix(x+6*z+i,p+1,1,3*z-2,i>11*z?'#ffab57':'#f14b45')}
+ for(let i=0;i<11;i++){const a=(i*.319+.47)%1,b=(i*.573+.16)%1;
+ const X=a*W,Y=H-42+b*29;if(a>.54||a<.17)continue;
+ const t=1+Math.round(Math.cos(time*.002+i*13));pix(X-t,Y,2*t+1,1,'#fffbd5');pix(X,Y-t,1,t*2+1,'#fffbd5')}
+}
+function refresh(){
+ document.documentElement.classList.toggle('dark',night);
+ $('.theme').setAttribute('aria-label',night?'切换日景':'切换夜景');titleArt();draw()
+}
+$('.theme').onclick=()=>{night=!night;try{localStorage.setItem('starfate-theme',night?'night':'day')}catch{}refresh()};
+refresh();window.addEventListener('resize',draw);let last=0;
+function animate(t){if(!motion.matches&&t-last>=83){last=t;frameDraw(t)}frame=requestAnimationFrame(animate)}
+new IntersectionObserver(([e])=>{cancelAnimationFrame(frame);if(e.isIntersecting)frame=requestAnimationFrame(animate)}).observe(cv);
+
+const grid=$('#grid'), slots=[], msg=$('#msg');
+for(let i=0;i<16;i++){
+ const pair=document.createElement('div');pair.className='pair';grid.append(pair);
+ for(let j=0;j<2;j++){let cell=document.createElement('div');cell.className='seat';pair.append(cell);slots.push(cell)}
+}
+let week=0,delay;
+function layout(w){
+ const ids=[];
+ for(let i=0;i<16;i++){
+ const a=i===0?32:(w+i)%31+1,b=(w-i+31)%31+1;
+ const pos=((i+5*w)%16)*2;ids[pos]=w%2?b:a;ids[pos+1]=w%2?a:b
+ }
+ return ids
+}
+function show(step){
+ clearTimeout(delay);week=(week+step+31)%31;$('#week').textContent='第 '+(week+1)+' 周';
+ const ids=layout(week),before=slots.map(c=>c.textContent);
+ slots.forEach((c,i)=>{
+ c.getAnimations().forEach(a=>a.cancel());c.classList.remove('hit');c.textContent=String(ids[i]).padStart(2,'0');
+ if(step&&!motion.matches){
+ const old=slots[before.indexOf(c.textContent)].getBoundingClientRect(),dest=c.getBoundingClientRect();
+ c.animate([{transform:'translate('+(old.x-dest.x)+'px,'+(old.y-dest.y)+'px) scale(.82)',opacity:.48},{transform:'translate(0,0)',opacity:1}],{duration:470,easing:'cubic-bezier(.22,.7,.2,1)'})
+ }
+ });
+ msg.textContent='32 个模拟学号 · 31 周同桌不重复'
+}
+$('#prev').onclick=()=>show(-1);$('#next').onclick=$('#shuffle').onclick=()=>show(1);
+$('#pick').onclick=()=>{
+ clearTimeout(delay);slots.forEach(c=>{c.classList.remove('hit');c.getAnimations().forEach(a=>a.finish())});
+ const i=Math.floor(Math.random()*32),c=slots[i];c.classList.add('hit');
+ msg.textContent=c.textContent+' 号 · 第 '+(Math.floor(i/8)+1)+' 排，第 '+(i%8+1)+' 列';
+ delay=setTimeout(()=>c.classList.remove('hit'),1400)
+};
+show(0)
+</script></body></html>
+
